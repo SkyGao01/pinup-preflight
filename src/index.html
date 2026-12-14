@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Pinup Preflight</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" fill="none" aria-hidden="true">
+    <path d="M2 20 20 10l18 10-18 10Z M2 27l18 10 18-10" stroke="currentColor" stroke-width="2.5"/>
+    <path fill="currentColor" d="M0 13 20 2l20 11-20 11z"/>
+  </svg><h1>Pinup Preflight</h1></div>
+  <span class="offline"><svg width="15" height="16" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v3"/></svg>Runs offline</span>
+</header>
+<p class="intro">Check PDF sheet sizes and small labels before you print.</p>
+<section id="settings" aria-label="Print settings">
+  <label>Target sheet<select id="paper"></select></label>
+  <label>Minimum type<span class="number"><input id="min" type="number" value="9" min="1" max="144" step="any" required><span>pt</span></span></label>
+  <div id="custom" hidden>
+    <label>Width<input id="width" type="number" min="0.1" max="5000" step="any" value="36" required></label>
+    <label>Height<input id="height" type="number" min="0.1" max="5000" step="any" value="24" required></label>
+    <label>Units<select id="units"><option>in</option><option>mm</option></select></label>
+  </div>
+</section>
+<div id="drop">
+  <svg viewBox="0 0 152 101" width="152" height="101" aria-hidden="true" fill="none" stroke="currentColor">
+    <path d="M5 12h16m-8-8v16M131 12h16m-8-8v16M5 89h16m-8-8v16M131 89h16m-8-8v16" opacity=".45"/>
+    <path d="M30 31h72v54H30z" fill="#e3edff"/><path d="M40 23h72v54H40z" fill="#f0f5ff"/>
+    <path d="M50 15h72v54H50z" stroke-width="1.7" fill="white"/>
+    <path d="M62 56h49M64 53V37l20-10 24 10v16zM64 37h44M71 53V40h12v13m5 0V40h13v13M65 44h42"/>
+    <path d="M59 59h54m-51 2h16" opacity=".45"/>
+  </svg>
+  <h2>Drop a PDF here</h2>
+  <p>Your drawings stay on this device.</p>
+  <div class="actions"><button class="primary" id="choose">Choose PDF</button><button class="secondary" id="sample">Try sample set</button></div>
+</div>
+<input type="file" accept="application/pdf,.pdf" id="file" hidden>
+<p role="status" id="status"></p>
+<section id="results" hidden aria-label="Sheet report">
+  <div class="reporttop"><div><h2 id="filename"></h2><p id="summary" aria-live="polite"></p></div>
+  <div class="actions"><button class="secondary" id="reset">Clear</button><button class="primary" id="save">Save report</button></div></div>
+  <div id="rows"></div>
+  <p class="hint">Print at 100% to preserve the scale in the PDF. “Fit” shows the largest proportional print on the target sheet with auto-rotation and no printer margins.</p>
+</section>
+<details class="guide">
+<summary>What does this check?</summary>
+<p>Sheet size uses the visible PDF page, including its crop, rotation and user units. Either orientation is fine. Each side can differ from the target by up to one PDF point (about 0.35 mm).</p>
+<p>Type size is an estimate from the smallest extractable nonblank text at 100%. A ring marks the start of one example when possible. Some labels may be outlines or images. Hidden text can affect the result. If no text is measurable, check the sheet visually.</p>
+<p>Fit is an estimate and can enlarge a page. It cannot confirm printer settings, printable area, drawing scale, font embedding or legibility. Check a printed scale bar before measuring a drawing.</p>
+</details>
+<footer><span>Pinup Preflight &nbsp; / &nbsp; 0.1.0</span><button id="credits">Licenses</button></footer>
+<dialog id="licenses"><form method="dialog"><button class="secondary">Close</button></form><pre>@@LICENSE@@</pre></dialog>
+<noscript>Allow JavaScript in your browser to run this local checker.</noscript>
+</main>
+<script type="module">
+const assets = { pdf: "@@PDFJS@@", worker: "@@WORKER@@", sample: "@@SAMPLE@@" };
+@@CHECK@@
+@@APP@@
+</script>
+</body>
+</html>
