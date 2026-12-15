@@ -1,0 +1,69 @@
+<div id="sheetFields" class="fields">
+ <div class="fields tight">
+  <div class="row"><label for="original">Original drawing</label></div>
+  <select id="original"></select>
+  <div id="originalCustom" class="custom" hidden><label>Width<input type="number" id="originalW" min=".01" max="100000" step="any" value="36" required></label><label>Height<input type="number" id="originalH" min=".01" max="100000" step="any" value="24" required></label><label>Unit<select id="originalUnit"><option>in</option><option>mm</option></select></label></div>
+</div>
+ <div class="fields tight">
+  <div class="row"><label for="paper">Print on</label><button id="swap">Swap sizes ⇅</button></div>
+  <select id="paper"></select>
+  <div id="paperCustom" class="custom" hidden><label>Width<input type="number" id="paperW" min=".01" max="100000" step="any" value="17" required></label><label>Height<input type="number" id="paperH" min=".01" max="100000" step="any" value="11" required></label><label>Unit<select id="paperUnit"><option>in</option><option>mm</option></select></label></div>
+</div>
+ <div class="fields tight">
+   <div class="row"><label for="margin">Margin per edge</label><button id="quarter">Use ¼ in</button></div>
+   <div class="unit"><input type="number" id="margin" min="0" max="50000" step="any" value="0" required><span id="marginUnit">in</span></div>
+   <small>Use your printer’s unprintable border.</small>
+ </div>
+ <section class="quick" aria-label="Paper examples">
+  <h3>Common reductions</h3>
+  <button data-paper="tabloid"><span>24 × 36 <i>→</i> 11 × 17</span><span>Tabloid</span></button>
+  <button data-paper="half"><span>24 × 36 <i>→</i> 12 × 18</span><span>ARCH B</span></button>
+  <button data-paper="metric"><span>A1 <i>→</i> A3</span><span>Metric</span></button>
+ </section>
+</div>
+<div id="scaleFields" class="fields" hidden>
+ <label>Convert<select id="direction"><option value="draw">Real → paper</option><option value="real">Paper → real</option></select></label>
+ <div class="fields tight"><label for="den">Original drawing scale</label>
+  <select id="den">
+   <optgroup label="Architectural">
+    <option value="12">1″ = 1′–0″  ·  1:12</option><option value="24">½″ = 1′–0″  ·  1:24</option><option value="48" selected>¼″ = 1′–0″  ·  1:48</option><option value="96">⅛″ = 1′–0″  ·  1:96</option><option value="192">1/16″ = 1′–0″  ·  1:192</option>
+   </optgroup>
+   <optgroup label="Ratio"><option value="1">1:1</option><option value="5">1:5</option><option value="10">1:10</option><option value="20">1:20</option><option value="25">1:25</option><option value="50">1:50</option><option value="100">1:100</option><option value="200">1:200</option><option value="250">1:250</option><option value="500">1:500</option><option value="1000">1:1000</option></optgroup>
+   <option value="other">Custom ratio</option>
+  </select>
+  <label id="customRatio" hidden>Scale denominator (1 to …)<input type="number" id="ratio" min="0.001" max="1000000" step="any" value="75" required></label>
+ </div>
+ <div class="fields tight">
+  <label for="length" id="lengthLabel">Real length</label>
+  <div class="pair"><input type="number" id="length" min="0.000001" max="10000000" step="any" value="24" required><select id="from" aria-label="Input length unit"><option>in</option><option selected>ft</option><option>mm</option><option>cm</option><option>m</option></select></div>
+ </div>
+ <label><span id="outLabel">Drawing units</span><select id="to"><option selected>in</option><option>ft</option><option>mm</option><option>cm</option><option>m</option></select></label>
+ <div class="fields tight factor">
+  <label for="scaleFactor">Print at</label>
+  <select id="scaleFactor"><option value="100">100% · Original size</option><option value="fit">Use sheet fit</option><option value="50">50% · Half size</option><option value="200">200% · Double size</option><option value="custom">Custom percentage</option></select>
+  <div id="scaleExtra" hidden><label>Custom print size<span class="unit"><input type="number" id="scalePercent" min=".0001" max="1000000" step="any" value="75" required><span>%</span></span></label></div>
+</div>
+</div>
+<div id="imageFields" class="fields" hidden>
+  <div class="twin"><label>Width in pixels<input type="number" id="px" min="1" max="1000000" step="1" value="3600" required></label><label>Height in pixels<input type="number" id="py" min="1" max="1000000" step="1" value="2400" required></label></div>
+  <div class="fields tight"><label for="placed">Image width on original sheet</label>
+   <div class="pair"><input type="number" id="placed" min="0.00001" max="1000000" step="any" value="24" required><select id="imageUnit" aria-label="Image width unit"><option>in</option><option>mm</option><option>cm</option></select></div>
+  </div>
+  <label>Target resolution<span class="unit"><input type="number" id="targetPpi" min="1" max="10000" step="any" value="150" required><span>ppi</span></span></label>
+  <div class="fields tight factor">
+  <label for="imageFactor">Print at</label>
+  <select id="imageFactor"><option value="100">100% · Original size</option><option value="fit">Use sheet fit</option><option value="50">50% · Half size</option><option value="200">200% · Double size</option><option value="custom">Custom percentage</option></select>
+  <div id="imageExtra" hidden><label>Custom print size<span class="unit"><input type="number" id="imagePercent" min=".0001" max="1000000" step="any" value="75" required><span>%</span></span></label></div>
+</div>
+  <small>For an uncropped image with square pixels. Keep the original proportions.</small>
+</div>
+<div id="typeFields" class="fields" hidden>
+  <label>Original label size<span class="unit"><input type="number" id="labelSize" min=".01" max="10000" step="any" value="12" required><span>pt</span></span></label>
+  <label>Smallest size you want in print<span class="unit"><input type="number" id="targetPt" min=".01" max="10000" step="any" value="9" required><span>pt</span></span></label>
+  <div class="fields tight factor">
+  <label for="typeFactor">Print at</label>
+  <select id="typeFactor"><option value="100">100% · Original size</option><option value="fit" selected>Use sheet fit</option><option value="50">50% · Half size</option><option value="200">200% · Double size</option><option value="custom">Custom percentage</option></select>
+  <div id="typeExtra" hidden><label>Custom print size<span class="unit"><input type="number" id="typePercent" min=".0001" max="1000000" step="any" value="75" required><span>%</span></span></label></div>
+</div>
+  <small>Choose a minimum for your viewing distance, then check a test print.</small>
+</div>

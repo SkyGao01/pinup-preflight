@@ -6,6 +6,6 @@
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22.13" },
-  "scripts": { "build": "node build.mjs", "test": "node --test test/*.test.mjs" },
+  "scripts": { "build": "node build.mjs && node print-tools/build.mjs", "test": "node --test test/*.test.mjs" },
   "dependencies": { "pdfjs-dist": "5.6.205", "pdf-lib": "1.17.1" }
 }

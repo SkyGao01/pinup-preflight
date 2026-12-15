@@ -2,11 +2,23 @@
 
 Check the PDF you are about to send to the plotter. Find the sheet exported at half size, zoom to a small label, and see what changed when you export again. Everything runs locally in one HTML file.
 
-**[Download the offline app](./Pinup-Preflight.html)** · [Published version](https://skygao01.github.io/pinup-preflight/Pinup-Preflight.html) · [Sample report](example/preview.png)
+**[Download the offline app](./Pinup-Preflight.html)** · [Published version](https://skygao01.github.io/pinup-preflight/Pinup-Preflight.html) · [Print calculators](https://skygao01.github.io/pinup-preflight/Pinup-Print-Calculators.html) · [Sample report](example/preview.png)
 
 On GitHub, choose **Download raw file** and open the saved HTML in a current desktop Chrome browser. Both example sets and the PDF libraries are included. Check the version in the footer. The published version can lag behind this source.
 
 ![The pavilion section and three sheets compared before and after a new export](example/revision.png)
+
+## Plan a print before exporting
+
+The [free print calculators](https://skygao01.github.io/pinup-preflight/Pinup-Print-Calculators.html) work without a PDF or an account. You can also [download the HTML file](./Pinup-Print-Calculators.html) and use it offline.
+
+- [24 × 36 to 11 × 17](https://skygao01.github.io/pinup-preflight/calculators/24x36-to-11x17.html) shows what fits and which edges would be cut off at 50%.
+- [A1 to A3](https://skygao01.github.io/pinup-preflight/calculators/a1-to-a3.html) accounts for paper dimensions and printer margins.
+- [Drawing scale](https://skygao01.github.io/pinup-preflight/calculators/architectural-scale.html) converts a real dimension to a length on paper or works backwards from a ruler measurement.
+- [Image resolution](https://skygao01.github.io/pinup-preflight/calculators/print-image-ppi.html) checks how wide a rendering can print at your target pixels per inch.
+- [Printed type size](https://skygao01.github.io/pinup-preflight/calculators/printed-type-size.html) shows how small labels get when you reduce a board.
+
+Enter your printer’s margins and verify the scale bar on a test print before taking measurements.
 
 ## Check two exports
 
@@ -79,6 +91,8 @@ npm install --ignore-scripts --omit=optional
 npm run build
 npm test
 ```
+
+To rebuild just the calculators, run `node print-tools/build.mjs`. This uses the shared typefaces and section drawing in `src/` and writes `Pinup-Print-Calculators.html` and the five guides in `calculators/`. Run `node --test test/print-tools.test.mjs` to check the calculations. Both commands work without installing dependencies.
 
 Edit the files in `src/`. The build inlines the scripts, libraries, styles, license notices, [original sample](example/pinup.pdf) and [revised sample](example/revised.pdf) into one HTML file. The optional native rendering package is unnecessary for the parser tests.
 

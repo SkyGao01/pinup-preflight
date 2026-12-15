@@ -2,3 +2,5 @@
 *.pdf binary
 *.woff2 binary
 Pinup-Preflight.html linguist-generated=true
+Pinup-Print-Calculators.html linguist-generated=true
+calculators/*.html linguist-generated=true
