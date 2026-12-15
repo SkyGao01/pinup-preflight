@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkPage, summarizeType } from '../src/check.mjs';
+import { checkPage, summarizeType, typeSize } from '../src/check.mjs';
 
 const board = Object.freeze({ width: 36 * 72, height: 24 * 72, minPt: 12, textCount: 8 });
 const archD = Object.freeze({ width: 24 * 72, height: 36 * 72, minPt: 12 });
@@ -38,6 +38,15 @@ test('a 36 × 24 board shrunk to 17 × 11 fits by height and prints 12 pt at 5.5
   assert.equal(result.typeOK, true);
 });
 
+test('ARCH B prints an ARCH D drawing at half size in either orientation', () => {
+  for (const [width, height] of [[12, 18], [18, 12]]) {
+    const result = checkPage(board, { width: width * 72, height: height * 72, minPt: 9 });
+    assert.equal(result.fit, 0.5);
+    assert.equal(result.fittedPt, 6);
+    assert.equal(result.sizeOK, false);
+  }
+});
+
 test('no detected text leaves both type results unknown', () => {
   const summary = summarizeType([]);
   assert.deepEqual(summary, { minPt: null, textCount: 0 });
@@ -65,6 +74,20 @@ test('text size follows the rotated vertical vector and PDF user unit without mu
   ]);
   assert.deepEqual(summarizeType(items, 1.5), { minPt: 7.5, textCount: 3 });
   assert.deepEqual(summarizeType([items[2]]), { minPt: 10, textCount: 1 });
+});
+
+test('a slant cannot make an 8.8 pt label pass a 9 pt minimum', () => {
+  const shear = 8.8 * Math.tan(Math.PI/12);
+  const text = transform => ({str:'River',transform:[...transform,132,999]});
+  const label = text([8.8,0,shear,8.8]);
+  assert.equal(typeSize(label),8.8);
+  assert.equal(typeSize(text([0,-8.8,8.8,-shear])),8.8);
+  assert.equal(typeSize(text([-10,0,shear,8.8]),2),17.6);
+  // Rotate both basis vectors by an angle with cos = .8 and sin = .6.
+  const tilted = text([8,6,.8*shear-.6*8.8,.6*shear+.8*8.8]);
+  near(typeSize(tilted),8.8);
+  const result = checkPage({...board,...summarizeType([label])},{...archD,minPt:9});
+  assert.equal(result.typeOK,false);
 });
 
 test('blank, malformed, and zero-height items do not count as text', () => {

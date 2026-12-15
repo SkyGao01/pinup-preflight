@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 338" width="900" height="338" fill="none" stroke-linejoin="round">
+  <title>Reed Bank Pavilion, section A–A</title>
+  <desc>A sloped roof over a timber screen at the water's edge. The blue leader identifies the small label on sheet 03 of the sample.</desc>
+  <defs>
+    <pattern id="soil" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M-1 1 1-1 M0 12 12 0 M11 13 13 11" stroke="#9a9a9a" stroke-width=".6"/></pattern>
+    <linearGradient id="eave-shade" gradientTransform="rotate(96 .5 .5)">
+      <stop stop-color="#404040" stop-opacity=".28"/>
+      <stop offset=".19" stop-color="#606060" stop-opacity=".11"/>
+      <stop offset=".66" stop-color="#b0b0b0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="reveal" x2="1" y2="0">
+      <stop stop-color="#848484"/><stop offset="1" stop-color="#d1d1d1"/>
+    </linearGradient>
+    <pattern id="fins" width="13.3" height="260" patternUnits="userSpaceOnUse">
+      <path d="M.5 0V260H4V0" fill="#f6f6f6" stroke="#888" stroke-width=".66"/>
+      <path d="M4 0H7V260H4Z" fill="url(#reveal)"/>
+    </pattern>
+    <path id="spray" d="M0 0 3-15 0-24 3-35 2-43M3-15 12-25 16-35M12-25 22-31M1-23-7-31-9-43M-7-31-16-36M4-16-6-22-12-29M3-33 9-39 11-48"/>
+    <g id="bough" stroke-linecap="round">
+      <path d="M0 0 4-24-2-38 2-61 M3-21 17-33 25-51 M-1-39-18-49-27-64M0-33-17-41-30-51" stroke-width="1.25"/>
+      <use xlink:href="#spray" transform="translate(2 -61) scale(.83)"/>
+      <use xlink:href="#spray" transform="translate(25 -51) rotate(32) scale(.76)"/>
+      <use xlink:href="#spray" transform="translate(-26 -63) rotate(-22) scale(.6)"/>
+      <use xlink:href="#spray" transform="translate(-27 -49) rotate(-56) scale(.53)"/>
+    </g>
+    <g id="alder" stroke="#909090" stroke-width=".75">
+      <path fill="#999" stroke="none" d="M-4 0 0-8 1-55-5-81-6-121-2-94 2-80 4-114 18-152 8-114 5-80 9-87 27-100 6-76 5-48 4-7 8 0Z"/>
+      <path d="M2-59-20-92-35-100-56-126 M1-65 27-91 36-117 67-148M-4-93-14-144-36-182 M2-84 3-148 0-175M-5-121-42-144-47-163" stroke-width="1.8"/>
+      <use xlink:href="#bough" transform="translate(1 -163) rotate(6) scale(.91)"/>
+      <use xlink:href="#bough" transform="translate(-34 -179) rotate(-25) scale(.68)"/>
+      <use xlink:href="#bough" transform="translate(17 -149) rotate(32) scale(.91)"/>
+      <use xlink:href="#bough" transform="translate(-44 -156) rotate(-53) scale(.65)"/>
+      <use xlink:href="#bough" transform="translate(37 -117) rotate(55) scale(.69)"/>
+      <use xlink:href="#bough" transform="translate(-35 -100) rotate(-55) scale(.65)"/>
+      <use xlink:href="#bough" transform="translate(25 -91) rotate(64) scale(.54)"/>
+      <use xlink:href="#spray" transform="translate(-13 -130) rotate(-22)"/>
+    </g>
+    <path id="tick" d="M0-9V9M-4 4 4-4" stroke="#393939" stroke-width="1.1"/>
+  </defs>
+  <rect width="900" height="338" fill="white"/>
+  <g xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="far-bank" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <path id="bank-tip" d="M0 0 Q-1-5-4-9 L-4-13 -7-20 M-4-9 -1-14 0-21 M-5-15 -9-18 -10-22 M-1-14 3-16 5-21 M-2-5 2-9 5-10 9-16 M2-9 4-14 M-1-2 -7-6 -10-12 M-7-6 -12-8 -14-11 M-6-17 -5-21 M0-20 2-24"/>
+      <g id="bank-limb">
+        <path d="M0 0 Q-5-7-5-14 L-10-24 -8-36 M-4-10 1-15 4-26 M-5-14 -15-20 -19-28 M-10-24 -16-28 -17-34 M-3-7 -14-10 -22-18"/>
+        <g stroke-width=".66">
+          <use xlink:href="#bank-tip" transform="translate(-8 -36) scale(.66 .84)"/>
+          <use xlink:href="#bank-tip" transform="translate(4 -26) rotate(26) scale(.77 .88)"/>
+          <use xlink:href="#bank-tip" transform="translate(-17 -34) rotate(-28) scale(.6 .74)"/>
+          <use xlink:href="#bank-tip" transform="translate(-19 -28) rotate(-44) scale(.62 .67)"/>
+          <use xlink:href="#bank-tip" transform="translate(-22 -18) rotate(-55) scale(.57 .78)"/>
+          <use xlink:href="#bank-tip" transform="translate(-8 -19) rotate(4) scale(-.49 .79)"/>
+        </g>
+      </g>
+      <g id="bank-elm" stroke-width=".93">
+        <path stroke-width="1.45" d="M0 0 Q1-12-2-23 L-3-35 -1-51"/>
+        <path d="M1-1 -1-8 -1-22 -6-29 -11-42 -20-49 M-2-21 6-31 8-41 16-52 M-2-28 -15-35 -23-43 M4-28 12-31 22-41 M-2-41 -6-52 -6-61 M-2-32 -2-42 5-55"/>
+        <use xlink:href="#bank-limb" transform="translate(-6 -61) rotate(-4) scale(.72 .77)"/>
+        <use xlink:href="#bank-limb" transform="translate(5 -55) rotate(13) scale(-.71 .84)"/>
+        <use xlink:href="#bank-limb" transform="translate(-11 -42) rotate(-14) scale(.78 .78)"/>
+        <use xlink:href="#bank-limb" transform="translate(-20 -49) rotate(-13) scale(.72 .7)"/>
+        <use xlink:href="#bank-limb" transform="translate(16 -52) rotate(25) scale(-.71 .71)"/>
+        <use xlink:href="#bank-limb" transform="translate(22 -41) rotate(43) scale(-.68 .66)"/>
+        <use xlink:href="#bank-limb" transform="translate(-23 -43) rotate(-38) scale(.68 .67)"/>
+        <use xlink:href="#bank-limb" transform="translate(8 -41) rotate(2) scale(-.68 .78)"/>
+        <use xlink:href="#bank-limb" transform="translate(-3 -35) rotate(10) scale(.6 .76)"/>
+      </g>
+      <g id="bank-willow" stroke-width="1.1">
+        <path d="M0 0 Q-2-12 1-23 L4-43 3-72 M0-16 Q-6-23-6-38 L-10-45 -11-56 M2-21 Q8-25 11-41 L16-52 M-6-38 -4-50 -6-65 M4-42 10-52 10-67"/>
+        <use xlink:href="#bank-limb" transform="translate(3 -72) scale(.4 .5)"/>
+        <use xlink:href="#bank-limb" transform="translate(-6 -65) rotate(-3) scale(.39 .56)"/>
+        <use xlink:href="#bank-limb" transform="translate(10 -67) rotate(10) scale(-.43 .51)"/>
+        <use xlink:href="#bank-limb" transform="translate(-11 -56) rotate(-9) scale(.38 .5)"/>
+        <use xlink:href="#bank-limb" transform="translate(16 -52) rotate(14) scale(-.4 .57)"/>
+        <use xlink:href="#bank-limb" transform="translate(-6 -38) rotate(-4) scale(.65 .61)"/>
+        <use xlink:href="#bank-limb" transform="translate(11 -41) scale(-.65 .58)"/>
+        <use xlink:href="#bank-limb" transform="translate(1 -24) rotate(12) scale(.57 .73)"/>
+      </g>
+      <g id="bank-brush" stroke-width=".79">
+        <use xlink:href="#bank-tip" transform="translate(-14 0) rotate(-30) scale(.58 .42)"/>
+        <use xlink:href="#bank-tip" transform="translate(-10 0) rotate(-16) scale(.71 .67)"/>
+        <use xlink:href="#bank-tip" transform="translate(-4 0) rotate(-18) scale(.77 .8)"/>
+        <use xlink:href="#bank-tip" transform="translate(1 0) rotate(12) scale(.83 .91)"/>
+        <use xlink:href="#bank-tip" transform="translate(5 0) rotate(18) scale(-.63 .65)"/>
+        <use xlink:href="#bank-tip" transform="translate(14 0) rotate(26) scale(.67 .46)"/>
+      </g>
+    </defs>
+    <g stroke="#d0d0d0">
+      <use xlink:href="#bank-elm" transform="translate(45 242) scale(.43 .36)"/>
+      <use xlink:href="#bank-willow" transform="translate(68 242) rotate(-5) scale(.6 .56)"/>
+      <use xlink:href="#bank-elm" transform="translate(101 242) rotate(3) scale(-.61 .5)"/>
+      <use xlink:href="#bank-willow" transform="translate(113 242) rotate(6) scale(-.69 .65)"/>
+      <use xlink:href="#bank-elm" transform="translate(144 242) scale(-.55 .35)"/>
+      <use xlink:href="#bank-elm" transform="translate(160 242) scale(.3 .21)"/>
+    </g>
+    <g stroke="#b4b4b4">
+      <use xlink:href="#bank-elm" transform="translate(61 244) rotate(-8) scale(.61 .46)"/>
+      <use xlink:href="#bank-willow" transform="translate(85 244) rotate(-2) scale(.73 .81)"/>
+      <use xlink:href="#bank-elm" transform="translate(127 244) rotate(3) scale(-.65 .53)"/>
+      <use xlink:href="#bank-elm" transform="translate(171 244) rotate(-5) scale(.3 .18)"/>
+    </g>
+    <g stroke="#bdbdbd">
+      <use xlink:href="#bank-brush" transform="translate(34 245) scale(.73 .48)"/>
+      <use xlink:href="#bank-brush" transform="translate(56 244) scale(-.88 .51)"/>
+      <use xlink:href="#bank-brush" transform="translate(78 244) scale(.77 .81)"/>
+      <use xlink:href="#bank-brush" transform="translate(101 244) scale(.87 .63)"/>
+      <use xlink:href="#bank-brush" transform="translate(114 244) scale(-.65 .37)"/>
+      <use xlink:href="#bank-brush" transform="translate(134 244) scale(-.93 .72)"/>
+      <use xlink:href="#bank-brush" transform="translate(163 245) scale(.84 .51)"/>
+      <use xlink:href="#bank-brush" transform="translate(184 245) scale(.53 .36)"/>
+      <path stroke-width=".72" d="M16 246C30 246 30 244 52 244S85 243 94 244S113 243 120 244S140 242 155 244L212 246 M24 247H97 M103 247H148 M159 247H199"/>
+      <path stroke-width=".53" d="M18 250H58 M43 251H82 M64 249H85 M79 254H105 M49 256H71 M28 254H43 M87 250H123 M114 251H154 M128 254H140 M151 250H192 M92 257H114 M36 259H56 M77 261H90 M116 260H139 M105 263H124 M156 256H168"/>
+    </g>
+    <g stroke="#c9c9c9">
+      <use xlink:href="#bank-elm" transform="translate(695 248) scale(-.48 .32)"/>
+      <use xlink:href="#bank-willow" transform="translate(771 248) rotate(-7) scale(-.47 .47)"/>
+      <use xlink:href="#bank-elm" transform="translate(798 248) scale(.48 .37)"/>
+      <use xlink:href="#bank-elm" transform="translate(848 248) scale(.51 .39)"/>
+      <use xlink:href="#bank-brush" transform="translate(683 249) scale(.97 .85)"/>
+      <use xlink:href="#bank-brush" transform="translate(711 249) scale(-.85 .62)"/>
+      <use xlink:href="#bank-brush" transform="translate(750 249) scale(.73 .49)"/>
+      <use xlink:href="#bank-brush" transform="translate(777 249) scale(-1 .88)"/>
+      <use xlink:href="#bank-brush" transform="translate(807 249) scale(.95 .69)"/>
+      <use xlink:href="#bank-brush" transform="translate(841 249) scale(.86 .76)"/>
+      <use xlink:href="#bank-brush" transform="translate(868 249) scale(-.64 .37)"/>
+      <path d="M663 248C705 249 721 248 746 249S788 248 807 248 840 250 882 249" stroke-width=".7"/>
+    </g>
+  </g>
+  <!-- Ground beyond the section cut -->
+  <path d="M173 264 258 251H885V265H245L173 277Z" fill="url(#soil)"/>
+  <path d="M148 270 258 251H885" stroke="#222" stroke-width="1.5"/>
+  <use xlink:href="#alder" transform="translate(733 251) scale(.72)"/>
+  <use xlink:href="#alder" transform="translate(826 251) scale(-.46 .44)" opacity=".66"/>
+  <path stroke="#5877ae" stroke-width=".8" d="M15 270H218 M38 275H167 M14 280H118 M95 286H146 M24 292H76 M64 301H133 M76 286H29 M132 280H181"/>
+  <!-- Timber screen, cut roof, deck and footings -->
+  <g stroke="#aaa" opacity=".73">
+    <use xlink:href="#bank-elm" transform="translate(212 244) scale(.55 .45)"/>
+    <use xlink:href="#bank-elm" transform="translate(278 244) scale(-.73 .83)"/>
+    <use xlink:href="#bank-willow" transform="translate(320 245) scale(.7 .52)"/>
+    <use xlink:href="#bank-elm" transform="translate(412 247) scale(.8 .7)"/>
+    <use xlink:href="#bank-willow" transform="translate(484 248) scale(1 .88)"/>
+    <use xlink:href="#bank-elm" transform="translate(564 248) scale(-.87 .55)"/>
+    <use xlink:href="#bank-willow" transform="translate(627 248) scale(.67 .65)"/>
+  </g>
+  <path fill="url(#fins)" d="M263 47 604 80V225H263Z"/>
+  <path fill="url(#eave-shade)" d="M263 47 604 80V225H263Z"/>
+  <path fill="#3f3f3f" opacity=".08" d="M263 47 604 80V127L263 94Z"/>
+  <g fill="#171717">
+    <path d="M211 26 647 69V88L211 45Z"/>
+    <path d="M253 46 265 47V225H253Z M594 80 606 81V225H594Z"/>
+    <path d="M194 225H665V251H194Z M252 250H266V282H252Z M593 250H607V282H593Z"/>
+    <path d="M238 279H280V289H238Z M579 279H621V289H579Z"/>
+  </g>
+  <path d="M207 22 651 65" stroke="#171717" stroke-width="2"/>
+  <g stroke="#171717">
+    <path d="M197 222H661 M250 49L213 45 M266 53 595 85 M604 86 644 90" stroke-width="1.15"/>
+    <path d="M199 221V225 M664 221V225 M207 22V30 M651 65V73" stroke-width=".75"/>
+  </g>
+  <path d="M269 221 315 220 404 221 308 222 M498 222 551 220H577L566 222" fill="#414141" opacity=".65"/>
+  <path d="M522 194H557V198H522Z M525 198H528V224H525Z M551 198H554V224H551Z" stroke="#181818" fill="white" stroke-width="1.4"/>
+  <g fill="#444" transform="translate(357 224)">
+    <path d="M-3-103Q-11-106-9-114Q-7-122 0-120Q6-119 6-113L8-110 6-109Q6-103 3-104L3-99-3-96Z"/>
+    <path d="M-4-101Q-11-98-11-91L-13-68-10-54-8-48-12-24-18-4-12-3-4-21 0-43 2-21 5-3H11L10-24 11-51 8-65 9-88Q8-96 2-100Z"/>
+    <path d="M-18-5-13-4-6-1-6 0H-19Z M5-5H10L17-2V0H5Z M8-88 11-71 16-57 15-52 12-55 7-65 3-83Z"/>
+    <path d="M-7-89-7-70-4-58" stroke="white" stroke-width=".85"/>
+  </g>
+  <g stroke="#444" stroke-width=".7">
+    <path d="M243 311H616M259 295V322M600 295V322"/>
+    <use xlink:href="#tick" x="259" y="311"/><use xlink:href="#tick" x="600" y="311"/>
+  </g>
+  <text class="dimension" x="430" y="305" text-anchor="middle" fill="#333" font-family="Arial,sans-serif" font-size="13">4.80 m</text>
+  <g class="leaderLines" stroke="#304eac" stroke-width="1.35">
+    <path d="M554 120 679 33H868M198 223 169 145H33"/>
+    <circle cx="554" cy="120" r="10"/><circle cx="554" cy="120" r="2" fill="#304eac"/>
+    <circle cx="198" cy="223" r="3" fill="#304eac"/>
+  </g>
+  <g class="leaders" fill="#304eac" font-family="DM Sans,Arial,sans-serif" font-weight="500" font-size="15.5">
+    <text class="screen" x="679" y="25">Timber screen</text>
+    <text x="868" text-anchor="end" y="25" font-weight="bold">6 pt</text>
+    <text x="33" y="137">River edge</text>
+  </g>
+</svg>

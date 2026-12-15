@@ -4,4 +4,5 @@ Thumbs.db
 *.log
 *.pdf
 !example/pinup.pdf
+!example/revised.pdf
 *.csv

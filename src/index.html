@@ -4,61 +4,169 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Pinup Preflight</title>
-<style>@@CSS@@</style>
+<title>Pinup Preflight | Check architectural PDFs before plotting</title>
+<meta name="description" content="Find small type, low-resolution images, missing fonts and mixed sheet sizes. Inspect print margins and compare PDF revisions on your device.">
+<style>
+@font-face{font-family:"DM Sans";font-weight:100 1000;font-display:swap;src:url(data:font/woff2;base64,@@SANS@@) format("woff2")}
+@font-face{font-family:Newsreader;font-weight:200 800;font-display:swap;src:url(data:font/woff2;base64,@@SERIF@@) format("woff2")}
+@@CSS@@
+</style>
 </head>
 <body>
 <main>
+<div class="frame">
 <header>
-  <div class="brand"><svg viewBox="0 0 40 40" width="37" height="37" fill="none" aria-hidden="true">
-    <path d="M2 20 20 10l18 10-18 10Z M2 27l18 10 18-10" stroke="currentColor" stroke-width="2.5"/>
-    <path fill="currentColor" d="M0 13 20 2l20 11-20 11z"/>
-  </svg><h1>Pinup Preflight</h1></div>
-  <span class="offline"><svg width="15" height="16" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2M8 10v3"/></svg>Runs offline</span>
+  <div class="brand">
+    <svg viewBox="0 0 40 42" width="40" height="42" fill="none" aria-hidden="true">
+      <path d="M2 12 13 5V32L2 39Z" fill="#86a6ee"/>
+      <path d="M8 9 20 2H38V21L27 28H8Z" fill="#c4d6ff"/>
+      <path fill-rule="evenodd" d="M8 9H28V28H17V36L8 41ZM17 15V22H22V15Z" fill="white"/>
+      <path d="M28 9 38 2V21L28 28Z" fill="#6587d1"/>
+    </svg>
+    <h1>Pinup Preflight</h1>
+  </div>
+  <p class="intro">Check sheet size, type, images and fonts before printing.</p>
+  <p class="offline"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6.5 8V5a3.5 3.5 0 0 1 7 0v3M10 12v2"/></svg>Works offline <span>No uploads</span></p>
 </header>
-<p class="intro">Check PDF sheet sizes and small labels before you print.</p>
+<div class="workspace">
 <section id="settings" aria-label="Print settings">
-  <label>Target sheet<select id="paper"></select></label>
-  <label>Minimum type<span class="number"><input id="min" type="number" value="9" min="1" max="144" step="any" required><span>pt</span></span></label>
-  <div id="custom" hidden>
+  <h2>Print setup<svg viewBox="0 0 22 22" width="20" height="20" stroke="currentColor" fill="none" stroke-width="1.4" aria-hidden="true"><path d="M2 5h10m4 0h4M2 11h4m4 0h10M2 17h9m4 0h5"/><circle cx="14" cy="5" r="2"/><circle cx="8" cy="11" r="2"/><circle cx="13" cy="17" r="2"/></svg></h2>
+  <label class="wide">Target sheet<select id="paper"></select></label>
+  <div id="custom" class="wide" hidden>
     <label>Width<input id="width" type="number" min="0.1" max="5000" step="any" value="36" required></label>
     <label>Height<input id="height" type="number" min="0.1" max="5000" step="any" value="24" required></label>
     <label>Units<select id="units"><option>in</option><option>mm</option></select></label>
   </div>
+  <div class="wide">
+    <div class="edge"><label for="margin">Printer margin</label><button id="quarter">Use ¼ in</button></div>
+    <span class="number"><input id="margin" aria-describedby="edgeNote" type="number" min="0" value="0" step="any" required><span id="marginUnit">in</span></span>
+    <small id="edgeNote">Unprintable width on each edge.</small>
+  </div>
+  <label>Minimum type<span class="number"><input id="min" type="number" value="9" min="1" max="144" step="0.01" required><span>pt</span></span></label>
+  <label>Minimum resolution<span class="number"><input id="ppi" type="number" value="150" min="1" max="4800" step="1" required><span>ppi</span></span></label>
+  <div class="wide usable">
+    <span>Printable area<strong id="printable"></strong></span>
+    <span id="paperMap" aria-hidden="true"><svg width="66" height="50" viewBox="-33 -25 66 50" fill="none">
+      <path id="cropTicks" stroke="#95acdc" stroke-width="1"/>
+      <path id="sheetOutline" fill="#243860" stroke="#b7cbf4"/>
+      <path id="printArea" fill="#abc5ff" fill-opacity=".35" stroke="#d1e0ff" stroke-width=".85"/>
+    </svg></span>
+  </div>
+  <div class="setupEnd wide"><button id="defaults"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M3 2v6h6M3 8a7.5 7.5 0 1 1 .9 6"/></svg>Restore defaults</button>
+    <button id="toResults" class="text" hidden>Back to results ↑</button>
+  </div>
 </section>
+<div class="desk">
+<div class="scan">
+  <p role="status" id="status"></p>
+  <button class="text" id="cancel" hidden>Stop check</button>
+  <progress id="progress" aria-label="Sheets checked" hidden></progress>
+</div>
+<div id="recovery" hidden>
+  <p id="held"></p>
+  <button class="secondary" id="resume">Return to previous set</button>
+  <button class="text" id="discard">Discard</button>
+</div>
 <div id="drop">
-  <svg viewBox="0 0 152 101" width="152" height="101" aria-hidden="true" fill="none" stroke="currentColor">
-    <path d="M5 12h16m-8-8v16M131 12h16m-8-8v16M5 89h16m-8-8v16M131 89h16m-8-8v16" opacity=".45"/>
-    <path d="M30 31h72v54H30z" fill="#e3edff"/><path d="M40 23h72v54H40z" fill="#f0f5ff"/>
-    <path d="M50 15h72v54H50z" stroke-width="1.7" fill="white"/>
-    <path d="M62 56h49M64 53V37l20-10 24 10v16zM64 37h44M71 53V40h12v13m5 0V40h13v13M65 44h42"/>
-    <path d="M59 59h54m-51 2h16" opacity=".45"/>
-  </svg>
-  <h2>Drop a PDF here</h2>
-  <p>Your drawings stay on this device.</p>
-  <div class="actions"><button class="primary" id="choose">Choose PDF</button><button class="secondary" id="sample">Try sample set</button></div>
+  <div class="drophead">
+    <div><h2>Drop a PDF here</h2><p>One unlocked file · Up to 100 sheets · 250 MiB</p></div>
+    <div class="actions"><button class="primary" id="choose"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M3.5 1.5h8l5 5v12h-13zM11.5 1.5v5h5M7 12h6M10 9v6"/></svg>Choose PDF</button><button class="secondary" id="sample">Try sample set</button></div>
+  </div>
+  <figure>
+    <div class="drawing">@@SECTION@@</div>
+    <figcaption><span class="sheetName"><b>03</b><strong>Reed Bank Pavilion</strong><span class="sep">/</span>Section A–A</span><span id="fitExample"></span></figcaption>
+  </figure>
 </div>
 <input type="file" accept="application/pdf,.pdf" id="file" hidden>
-<p role="status" id="status"></p>
+<input type="file" accept="application/pdf,.pdf" id="recheckFile" hidden>
 <section id="results" hidden aria-label="Sheet report">
-  <div class="reporttop"><div><h2 id="filename"></h2><p id="summary" aria-live="polite"></p></div>
-  <div class="actions"><button class="secondary" id="reset">Clear</button><button class="primary" id="save">Save report</button></div></div>
+  <div class="reporttop">
+    <div><h2 id="filename" tabindex="-1"></h2><p id="summary" aria-live="polite"></p></div>
+    <div class="actions"><button class="primary" id="savepdf">Save PDF report</button><button class="secondary" id="save" title="Includes source filename and may include text from the drawing">Save text</button><button class="text" id="reset">Clear</button></div>
+  </div>
+  <div class="recheck">
+    <div class="actions">
+      <button class="primary" id="tryRevision" hidden>Try revised sample</button>
+      <button class="secondary" id="recheck" aria-describedby="orderNote">Compare revision</button>
+      <button class="text" id="forget" hidden>End comparison</button>
+    </div>
+    <p id="orderNote">Use the same number of sheets in the same order. Each revision is compared with the last set.</p>
+    <p id="changes" aria-live="polite" hidden></p>
+  </div>
+  <div class="resulttools">
+    <label>Show<select id="filter"><option value="all">All sheets</option></select></label>
+    <button class="text" id="editSettings">Print setup</button>
+    <span>Reports include every sheet. Only text reports include file names and excerpts.</span>
+  </div>
   <div id="rows"></div>
-  <p class="hint">Print at 100% to preserve the scale in the PDF. “Fit” shows the largest proportional print on the target sheet with auto-rotation and no printer margins.</p>
+  <p class="hint">Print at 100% to preserve the scale in the PDF. Fit uses the printable area with auto-rotation. Check a printed scale bar before measuring.</p>
 </section>
-<details class="guide">
-<summary>What does this check?</summary>
-<p>Sheet size uses the visible PDF page, including its crop, rotation and user units. Either orientation is fine. Each side can differ from the target by up to one PDF point (about 0.35 mm).</p>
-<p>Type size is an estimate from the smallest extractable nonblank text at 100%. A ring marks the start of one example when possible. Some labels may be outlines or images. Hidden text can affect the result. If no text is measurable, check the sheet visually.</p>
-<p>Fit is an estimate and can enlarge a page. It cannot confirm printer settings, printable area, drawing scale, font embedding or legibility. Check a printed scale bar before measuring a drawing.</p>
+</div>
+</div>
+<div class="reference">
+<details class="guide example">
+<summary>Is 11 × 17 half size for a 24 × 36 drawing?</summary>
+<p>No. Half size is <strong>12 × 18 in</strong>. On 11 × 17 in paper, the short side limits the fit to 11 ÷ 24, or about <strong>45.8%</strong>. A 12 pt label becomes 5.5 pt. Printer margins shrink it further.</p>
+<p>Try the sample with zero margin. Sheet 1 starts at 21 pt. Choose <strong>Tabloid</strong> and look at <strong>Type if fitted</strong>. It drops to about 9.6 pt. Switch to <strong>ARCH B</strong> for a half-size print at 10.5 pt.</p>
 </details>
-<footer><span>Pinup Preflight &nbsp; / &nbsp; 0.1.0</span><button id="credits">Licenses</button></footer>
+<details class="guide">
+<summary>How do I check a new export?</summary>
+<p>Open the first PDF. Use <strong>Compare revision</strong> for the next export, with sheets in the same order. Check categories are compared by page position. Page names, artwork and text are never matched. Reordered pages will give misleading results.</p>
+<p>If a measurement disappears, inspect the sheet. For example, a low-resolution image may have become vector linework. Check the linework is still there. <strong>End comparison</strong> keeps the latest set open and forgets earlier measurements. Dropping another file starts over.</p>
+</details>
+<details class="guide limits">
+<summary>What can this check?</summary>
+<p>Sheet size uses the visible PDF page, including its crop, rotation and user units. Either orientation is fine. Each side can differ from the target by up to one PDF point (about 0.35 mm).</p>
+<p>Smallest type estimates the height of extractable type at 100%. Hidden text may count. Scanned or outlined text and mixed sizes within one label can be missed. Select Inspect to zoom in on small text and low-resolution images. Highlights are approximate and show up to 100 locations per sheet.</p>
+<p>Image resolution is the lowest detected pixels per printed inch (ppi) at 100%. Fitting can change it. Set the minimum for your printer and viewing distance. Large images over 16 megapixels, masks, annotations and certain patterns may be skipped. Clipped artwork may count.</p>
+<p>Font checks look for embedded programs in the sheet’s resources, including some unused fonts. A substitute can look correct on screen and print differently. Check unembedded fonts at export. For files over 64 MiB, verify embedding manually. Embedding does not guarantee glyph coverage.</p>
+<p>Set the printer margin to the unprintable strip on each edge. The same width is used on all four sides. The blue bands in the inspector show which part of the page falls outside that area at 100% if centered. A band may contain only whitespace. Printer offsets and actual ink coverage are unknown.</p>
+<p>Fit can enlarge or reduce a page. The count uses original measurements. Fitted values are estimates. Comparison counts are per category per sheet. If an image or font warning disappears and fewer items are detected, inspect the change. Replacements with the same counts may go undetected.</p>
+</details>
+</div>
+</div>
+<footer><span>Pinup Preflight &nbsp; / &nbsp; @@VERSION@@</span><button id="credits">Licenses</button>
+  <aside class="feedback"><a href="https://github.com/SkyGao01/pinup-preflight/issues" target="_blank" rel="noopener noreferrer">Report a problem</a> · GitHub issues are public. Leave out your PDF, report and file name.</aside>
+</footer>
 <dialog id="licenses"><form method="dialog"><button class="secondary">Close</button></form><pre>@@LICENSE@@</pre></dialog>
+<dialog id="reader" aria-labelledby="sheetTitle">
+  <div class="viewerhead">
+    <div class="navigation">
+      <button id="prevSheet" aria-label="Previous sheet">‹</button>
+      <h2 id="sheetTitle">Sheet</h2>
+      <button id="nextSheet" aria-label="Next sheet">›</button>
+    </div>
+    <div class="navigation">
+      <button id="zoomOut" aria-label="Zoom out">−</button>
+      <output id="zoomLevel" aria-label="Zoom relative to fit"></output>
+      <button id="zoomIn" aria-label="Zoom in">+</button>
+      <button id="fitView">Fit view</button>
+    </div>
+    <button id="closeReader" aria-label="Close inspector">Close</button>
+  </div>
+  <div id="viewport" tabindex="0" aria-label="Sheet preview. Drag or scroll to pan. Use plus and minus to zoom.">
+    <div id="paperView"><img id="underlay" alt=""><canvas id="detail"></canvas><div id="printGuide" aria-hidden="true"></div><div id="marks" aria-hidden="true"></div></div>
+  </div>
+  <div class="viewerfoot">
+    <div><p id="selection" aria-live="polite"></p><small id="renderState"></small></div>
+    <div class="navigation">
+      <button id="showEdges" aria-pressed="true">Hide edges</button>
+      <button id="locate">Locate</button>
+      <button id="showMarks" aria-pressed="true">Hide marks</button>
+      <button id="prevMark" aria-label="Previous highlighted area">‹</button>
+      <button id="nextMark" aria-label="Next highlighted area">›</button>
+    </div>
+  </div>
+</dialog>
 <noscript>Allow JavaScript in your browser to run this local checker.</noscript>
 </main>
 <script type="module">
-const assets = { pdf: "@@PDFJS@@", worker: "@@WORKER@@", sample: "@@SAMPLE@@" };
+const assets = { pdf: "@@PDFJS@@", worker: "@@WORKER@@", lib: "@@PDFLIB@@", sample: "@@SAMPLE@@", revision: "@@REVISION@@" };
 @@CHECK@@
+@@FONTS@@
+@@IMAGES@@
+@@REPORT@@
+@@VIEWER@@
 @@APP@@
 </script>
 </body>

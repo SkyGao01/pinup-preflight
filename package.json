@@ -1,11 +1,11 @@
 {
   "name": "pinup-preflight",
-  "version": "0.1.0",
+  "version": "0.4.2",
   "private": true,
-  "description": "An offline PDF sheet-size and type check for architecture pinups.",
+  "description": "An offline PDF checker for sheet size, type, raster resolution and embedded fonts.",
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22.13" },
   "scripts": { "build": "node build.mjs", "test": "node --test test/*.test.mjs" },
-  "dependencies": { "pdfjs-dist": "5.6.205" }
+  "dependencies": { "pdfjs-dist": "5.6.205", "pdf-lib": "1.17.1" }
 }
